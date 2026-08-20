@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif; 
+}
+
+:root {
+  --color-primario: #008f82; 
+  --color-secundario: #005f66;
+  --texto-oscuro: #1e293b;
+  --texto-claro: #64748b;
+  --borde-gris: #cbd5e1;
+}
+
+body {
+  /* Fondo radial suave: destello menta arriba a la derecha, el resto blanco */
+  background: radial-gradient(circle at top right, #f0fdfa, #ffffff);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--texto-oscuro);
+}
+
+.login-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* --- Encabezado --- */
+.login-header {
+  text-align: center;
+  margin-bottom: 1.5rem; 
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: row; /* Logo y texto en la misma línea */
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.colibri-icon {
+  width: 70px; 
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.05));
+}
+
+.logo-title {
+  font-size: 1.9rem;
+  font-weight: 700; 
+  color: var(--texto-oscuro);
+  letter-spacing: -0.5px; 
+}
+
+.login-header h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--texto-claro);
+  margin-top: 5px;
+}
+
+/* --- Tarjeta del Formulario --- */
+.login-card {
+  background-color: white;
+  padding: 3rem 2.5rem;
+  border-radius: 20px; 
+  box-shadow: 0 25px 50px -12px rgba(0, 143, 130, 0.15); 
+  border: 1px solid rgba(255, 255, 255, 0.5); 
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+}
+
+/* --- Inputs --- */
+.input-field {
+  padding: 1rem; 
+  border: 1.5px solid var(--borde-gris);
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--texto-oscuro);
+  transition: all 0.3s ease;
+  background-color: #f8fafc;
+}
+
+.input-field:focus {
+  border-color: var(--color-primario);
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(0, 143, 130, 0.1);
+}
+
+.input-field::placeholder {
+  color: #94a3b8;
+}
+
+/* --- Botón Principal --- */
+.login-btn {
+  background: linear-gradient(135deg, #008f82 0%, #00d2ff 100%); 
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px; 
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: 0 10px 20px -5px rgba(0, 143, 130, 0.4);
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(0, 143, 130, 0.5);
+  background: linear-gradient(135deg, #00766c 0%, #00bce6 100%);
+}
+
+/* --- Enlaces y Footer --- */
+.login-links {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-links a {
+  color: var(--color-primario);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.login-links a:hover {
+  opacity: 0.7;
+}
+
+.login-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  color: var(--texto-claro);
+  font-size: 0.85rem;
+}
+
+.login-footer a {
+  color: var(--texto-claro);
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  color: var(--color-primario);
+}
+
+/* =========================================
+   ESTILOS DEL PANEL PRINCIPAL (DASHBOARD)
+   ========================================= */
+
+.dashboard-bg {
+  background-color: #f8fafc; /* Un gris súper clarito y limpio */
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* --- La Barra de Navegación (Arriba) --- */
+.navbar {
+  background-color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between; /* Empuja el logo a la izq y el botón a la der */
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-colibri {
+  width: 40px; /* Colibrí pequeñito para la barra */
+  height: 40px;
+  object-fit: contain;
+}
+
+.nav-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: #ef4444; /* Un rojo suave que significa "Salir" */
+  border: 1.5px solid #ef4444;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+/* --- Contenido Central --- */
+.dashboard-content {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto; /* Esto centra todo perfectamente */
+}
+
+.welcome-section {
+  margin-bottom: 40px;
+}
+
+.welcome-title {
+  font-size: 2.5rem;
+  color: var(--color-secundario);
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.welcome-subtitle {
+  color: var(--texto-claro);
+  font-size: 1.1rem;
+}
+
+/* --- Los Cuadros (Tarjetas de opciones) --- */
+.cards-grid {
+  display: grid;
+  /* Este código mágico hace que se acomoden solas dependiendo del tamaño de la pantalla */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.action-card {
+  background-color: white;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--borde-gris);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.action-card:hover {
+  transform: translateY(-5px); /* Efecto de que flota al pasar el mouse */
+  box-shadow: 0 20px 25px -5px rgba(0, 143, 130, 0.15);
+  border-color: rgba(0, 143, 130, 0.3);
+}
+
+.card-icon {
+  font-size: 3rem; /* Usaremos emojis como íconos temporales, se ven geniales */
+  margin-bottom: 15px;
+}
+
+.action-card h3 {
+  font-size: 1.3rem;
+  color: var(--texto-oscuro);
+  margin-bottom: 10px;
+}
+
+.action-card p {
+  color: var(--texto-claro);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  flex-grow: 1; /* Empuja el botón hacia abajo para que todos queden alineados */
+}
+
+.card-btn {
+  background-color: #f1f5f9;
+  color: var(--color-primario);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.action-card:hover .card-btn {
+  background: var(--color-primario);
+  color: white;
+}
